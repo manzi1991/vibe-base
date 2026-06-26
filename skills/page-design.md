@@ -1,6 +1,6 @@
 # Skill: Page Design
 
-Use this skill when designing a page, writing a Figma/v0 prompt, or planning frontend UI.
+Use this skill when designing a page, writing a Figma/v0/Lovable/Bolt prompt, or planning frontend UI.
 
 ## Goal
 
@@ -12,8 +12,9 @@ Create a page that is:
 - usable
 - easy to implement
 - based on real data
+- aligned with the project design system, if one exists
 
-Default style:
+Default fallback style, used only when no `docs/design.md` exists:
 
 ```text
 modern SaaS
@@ -33,15 +34,20 @@ Before designing, read relevant files only:
 - `docs/domain_model.yaml`
 - `generated/types.ts`, if available
 - `generated/openapi.yaml`, if API is involved
+- `docs/design.md`, if a design system exists
 - `specs/active/<feature>/`, if feature work
+
+Do not load unrelated skills unless asked.
 
 ## Priority
 
 ```text
-User Flow > API Contract > Generated Types > Visual Design
+User Flow > API Contract > Generated Types > Design System > Visual Design
 ```
 
 Do not invent product behavior or data fields for visual convenience.
+
+If `docs/design.md` exists, follow it as the visual style source of truth. Use its colors, typography, spacing, surface rules, component style, responsive behavior, and do/don't rules when relevant.
 
 ## Page Rules
 
@@ -55,6 +61,7 @@ Do not invent product behavior or data fields for visual convenience.
    - success
 5. Keep MVP UI simple. Avoid fake analytics, dashboard clutter, and excessive decoration.
 6. Button text should describe the action.
+7. If `docs/design.md` exists, apply its visual tokens and component patterns instead of inventing a new style.
 
 Good button labels:
 
@@ -75,6 +82,24 @@ Execute
 Do it
 ```
 
+## Design System Usage
+
+When `docs/design.md` exists, extract only the relevant parts for the current page:
+
+- canvas/background
+- primary color
+- text colors
+- typography
+- spacing
+- radius
+- card/input/button styles
+- page rhythm
+- do/don't rules
+
+Do not copy the entire design system into the answer. Apply it.
+
+If the design system conflicts with user flow or real data, follow the user flow and real data first.
+
 ## Output: Page Design
 
 When asked to design a page, use:
@@ -94,6 +119,13 @@ When asked to design a page, use:
 
 | UI Element | Source |
 |---|---|
+
+### Design System Applied
+
+- Colors:
+- Typography:
+- Surfaces:
+- Components:
 
 ### Layout
 
@@ -126,7 +158,7 @@ When asked to design a page, use:
 When asked for a Figma/v0/Lovable/Bolt prompt, use:
 
 ```markdown
-Design a modern, minimal, high-trust SaaS page.
+Design a modern, high-trust SaaS page.
 
 Product:
 ...
@@ -156,13 +188,7 @@ Required states:
 - Success
 
 Visual direction:
-- content-first
-- clean typography
-- subtle borders
-- generous spacing
-- minimal color
-- no fake analytics
-- no dashboard clutter
+<Use docs/design.md if present. Mention the key visual traits only.>
 
 Constraints:
 - Follow the user flow
@@ -177,10 +203,11 @@ When implementing the page:
 
 1. Use `generated/types.ts`
 2. Follow `generated/openapi.yaml`
-3. Implement loading / empty / error / success
-4. Do not leave mock data in final code
-5. Do not add new product behavior
-6. Do not add new fields without updating `docs/domain_model.yaml`
+3. Follow `docs/design.md` if present
+4. Implement loading / empty / error / success
+5. Do not leave mock data in final code
+6. Do not add new product behavior
+7. Do not add new fields without updating `docs/domain_model.yaml`
 
 ## Final Check
 
@@ -188,6 +215,7 @@ When implementing the page:
 - [ ] Primary action is clear
 - [ ] User flow is respected
 - [ ] Data fields are real
+- [ ] Design system is followed if present
 - [ ] Loading / empty / error / success are covered
 - [ ] No fake features
 - [ ] Easy to implement

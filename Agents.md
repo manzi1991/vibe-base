@@ -22,6 +22,10 @@ Long-term product source of truth:
 - docs/user_flow.md
 - docs/domain_model.yaml
 
+Optional design source of truth:
+
+- docs/design.md
+
 Current change source of truth:
 
 - specs/active/<feature>/proposal.md
@@ -69,6 +73,12 @@ Do not create specs/active unless requested.
 Initialization is not a feature change.  
 Feature specs are mainly for later changes.
 
+If a visual style is needed during initialization, create or use:
+
+- docs/design.md
+
+Do not put long design tokens or style systems into AGENTS.md.
+
 ---
 
 ## Feature Addition & Modification
@@ -108,16 +118,21 @@ Recommended order:
 2. docs/domain_model.yaml
 3. generated/openapi.yaml
 4. generated/types.ts
-5. skills/page-design.md
-6. frontend implementation
+5. docs/design.md, if present
+6. skills/page-design.md
+7. frontend implementation
 
 Page design must follow:
 
 ```text
-User Flow > API Contract > Generated Types > Visual Design
+User Flow > API Contract > Generated Types > Design System > Visual Design
 ```
 
 Do not invent data fields or product behavior for visual convenience.
+
+If `docs/design.md` exists, use it as the visual style source of truth. Follow its colors, typography, spacing, components, layout rules, and do/don't rules when relevant.
+
+Do not load `docs/design.md` unless the task involves page design, UI generation, or frontend visual implementation.
 
 ---
 
